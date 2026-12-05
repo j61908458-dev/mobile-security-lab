@@ -2,29 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jawad Mobile Security Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microphone Security Test</title>
 </head>
-<body style="font-family:Arial;text-align:center;padding:25px;background:#0f172a;color:white;">
+<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:30px">
 
 <h2>Jawad Mobile Security Lab</h2>
-<p>Camera Permission Test</p>
+<p>Microphone Permission Test</p>
 
-<button onclick="startCamera()">Test My Camera</button>
-
-<br><br>
-<video id="camera" width="280" autoplay playsinline></video>
-
-<p id="message"></p>
+<button onclick="startMic()">Test Microphone</button>
+<p id="status"></p>
 
 <script>
-async function startCamera() {
+async function startMic() {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({video:true});
-    document.getElementById("camera").srcObject = stream;
-    document.getElementById("message").innerText = "Camera permission granted!";
-  } catch (error) {
-    document.getElementById("message").innerText = "Camera permission denied or unavailable.";
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    document.getElementById("status").innerText =
+      "Microphone permission granted!";
+
+    stream.getTracks().forEach(track => track.stop());
+  } catch(error) {
+    document.getElementById("status").innerText =
+      "Microphone permission denied or unavailable.";
   }
 }
 </script>
