@@ -3,28 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Microphone Security Test</title>
+<title>Location Security Test</title>
 </head>
-<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:30px">
+<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:25px">
 
 <h2>Jawad Mobile Security Lab</h2>
-<p>Microphone Permission Test</p>
+<p>Location Permission Test</p>
 
-<button onclick="startMic()">Test Microphone</button>
+<button onclick="testLocation()">Test My Location</button>
 <p id="status"></p>
 
 <script>
-async function startMic() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+function testLocation() {
+  if (!navigator.geolocation) {
     document.getElementById("status").innerText =
-      "Microphone permission granted!";
-
-    stream.getTracks().forEach(track => track.stop());
-  } catch(error) {
-    document.getElementById("status").innerText =
-      "Microphone permission denied or unavailable.";
+      "Location is not supported.";
+    return;
   }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      document.getElementById("status").innerText =
+        "Location permission granted! Test successful.";
+    },
+    function() {
+      document.getElementById("status").innerText =
+        "Location permission denied or unavailable.";
+    }
+  );
 }
 </script>
 
