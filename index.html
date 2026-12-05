@@ -3,17 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mobile Security Lab</title>
+<title>Jawad Mobile Security Lab</title>
 </head>
-<body style="font-family:Arial;text-align:center;padding:30px;background:#0f172a;color:white;">
+<body style="font-family:Arial;text-align:center;padding:25px;background:#0f172a;color:white;">
 
-<h1>Jawad Mobile Security Lab</h1>
+<h2>Jawad Mobile Security Lab</h2>
+<p>Camera Permission Test</p>
 
-<p>Welcome to my personal cybersecurity testing lab.</p>
+<button onclick="startCamera()">Test My Camera</button>
 
-<button onclick="alert('Testing successful!')">
-Start Safe Test
-</button>
+<br><br>
+<video id="camera" width="280" autoplay playsinline></video>
+
+<p id="message"></p>
+
+<script>
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:true});
+    document.getElementById("camera").srcObject = stream;
+    document.getElementById("message").innerText = "Camera permission granted!";
+  } catch (error) {
+    document.getElementById("message").innerText = "Camera permission denied or unavailable.";
+  }
+}
+</script>
 
 </body>
 </html>
