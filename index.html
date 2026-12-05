@@ -1,36 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Location Security Test</title>
+<title>Jawad Security Dashboard</title>
+<style>
+body {
+  background:#0f172a;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.card {
+  background:#1e293b;
+  padding:18px;
+  margin:15px auto;
+  border-radius:12px;
+  max-width:350px;
+}
+button {
+  background:#0284c7;
+  color:white;
+  padding:12px 20px;
+  border:0;
+  border-radius:8px;
+}
+</style>
 </head>
-<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:25px">
+<body>
 
-<h2>Jawad Mobile Security Lab</h2>
-<p>Location Permission Test</p>
+<h2>Jawad Mobile Security</h2>
+<p>Personal Security Dashboard</p>
 
-<button onclick="testLocation()">Test My Location</button>
-<p id="status"></p>
+<div class="card">
+<h3>Camera</h3>
+<p id="camera">Not tested</p>
+<button onclick="testCamera()">Test Camera</button>
+</div>
+
+<div class="card">
+<h3>Microphone</h3>
+<p id="mic">Not tested</p>
+<button onclick="testMic()">Test Microphone</button>
+</div>
+
+<div class="card">
+<h3>Location</h3>
+<p id="location">Not tested</p>
+<button onclick="testLocation()">Test Location</button>
+</div>
 
 <script>
-function testLocation() {
-  if (!navigator.geolocation) {
-    document.getElementById("status").innerText =
-      "Location is not supported.";
-    return;
-  }
+async function testCamera() {
+ try {
+  const s = await navigator.mediaDevices.getUserMedia({video:true});
+  document.getElementById("camera").innerText="Permission granted";
+  s.getTracks().forEach(t=>t.stop());
+ } catch(e) {
+  document.getElementById("camera").innerText="Denied or unavailable";
+ }
+}
 
-  navigator.geolocation.getCurrentPosition(
-    function(position) {
-      document.getElementById("status").innerText =
-        "Location permission granted! Test successful.";
-    },
-    function() {
-      document.getElementById("status").innerText =
-        "Location permission denied or unavailable.";
-    }
-  );
+async function testMic() {
+ try {
+  const s = await navigator.mediaDevices.getUserMedia({audio:true});
+  document.getElementById("mic").innerText="Permission granted";
+  s.getTracks().forEach(t=>t.stop());
+ } catch(e) {
+  document.getElementById("mic").innerText="Denied or unavailable";
+ }
+}
+
+function testLocation() {
+ navigator.geolocation.getCurrentPosition(
+  ()=>document.getElementById("location").innerText="Permission granted",
+  ()=>document.getElementById("location").innerText="Denied or unavailable"
+ );
 }
 </script>
 
